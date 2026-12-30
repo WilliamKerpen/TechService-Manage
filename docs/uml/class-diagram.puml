@@ -1,0 +1,131 @@
+@startuml class-diagram
+
+title TechService Manager - Class Diagram
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class User {
+    - id: Long
+    - name: String
+    - email: String
+    - passwordHash: String
+    - role: Role
+    - active: boolean
+}
+
+class Customer {
+    - id: Long
+    - name: String
+    - email: String
+    - phone: String
+    - address: String
+}
+
+class Device {
+    - id: Long
+    - brand: String
+    - model: String
+    - serialNumber: String
+    - description: String
+}
+
+class ServiceOrder {
+    - id: Long<
+    - orderNumber: String
+    - reportedDefect: String
+    - diagnosis: String
+    - estimatedCost: BigDecimal
+    - finalCost: BigDecimal
+    - status: OrderStatus
+    - priority: Priority
+    - createdAt: LocalDateTime
+    - deadline: LocalDate
+    - deliveredAt: LocalDateTime
+    + updateStatus(status: OrderStatus): void
+    + assignTechnician(user: User): void
+}
+
+class Part {
+    - id: Long
+    - name: String
+    - description: String
+    - stockQuantity: int
+    - minimumStock: int
+    - unitPrice: BigDecimal
+    + isLowStock(): boolean
+    + hasAvailableStock(quantity: int): boolean
+}
+
+class ServiceOrderPart {
+    - id: Long
+    - quantity: int
+    - unitPrice: BigDecimal
+    + calculateSubtotal(): BigDecimal
+}
+
+class ServiceOrderPhoto {
+    - id: Long
+    - fileName: String
+    - filePath: String
+    - uploadedAt: LocalDateTime
+}
+
+class OrderStatusHistory {
+    - id: Long
+    - previousStatus: OrderStatus
+    - newStatus: OrderStatus
+    - changedAt: LocalDateTime
+}
+
+class StockMovement {
+    - id: Long
+    - quantityChange: int
+    - reason: String
+    - createdAt: LocalDateTime
+}
+
+enum Role {
+    ADMIN
+    TECHNICIAN
+}
+
+enum OrderStatus {
+    RECEIVED
+    UNDER_ANALYSIS
+    AWAITING_APPROVAL
+    UNDER_REPAIR
+    READY
+    DELIVERED
+}
+
+enum Priority {
+    LOW
+    MEDIUM
+    HIGH
+    URGENT
+}
+
+Customer "1" -- "0..*" Device : owns
+Device "1" -- "0..*" ServiceOrder : receives
+
+User "0..1" -- "0..*" ServiceOrder : assigned to
+
+ServiceOrder "1" *-- "0..*" ServiceOrderPart
+Part "1" -- "0..*" ServiceOrderPart
+
+ServiceOrder "1" *-- "0..*" ServiceOrderPhoto
+ServiceOrder "1" *-- "0..*" OrderStatusHistory
+
+User "1" -- "0..*" OrderStatusHistory : changed by
+
+Part "1" -- "0..*" StockMovement
+User "1" -- "0..*" StockMovement : registered by
+ServiceOrder "0..1" -- "0..*" StockMovement
+
+User ..> Role
+ServiceOrder ..> OrderStatus
+ServiceOrder ..> Priority
+OrderStatusHistory ..> OrderStatus
+
+@enduml
