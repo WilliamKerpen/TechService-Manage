@@ -1,0 +1,93 @@
+
+@startuml
+
+title TechService Manager - Use Case Diagram
+
+left to right direction
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Administrator" as Admin
+actor "Technician" as Tech
+
+rectangle "TechService Manager" {
+
+    package "Authentication" {
+        usecase "Login" as UC01
+        usecase "Manage users" as UC02
+    }
+
+    package "Customer and Device Management" {
+        usecase "Manage customers" as UC03
+        usecase "View customers" as UC04
+        usecase "Manage devices" as UC05
+    }
+
+    package "Service Order Management" {
+        usecase "Create service order" as UC06
+        usecase "View service orders" as UC07
+        usecase "Assign technician" as UC08
+        usecase "Update order status" as UC09
+        usecase "Register diagnosis" as UC10
+        usecase "Upload photos" as UC11
+        usecase "Use replacement parts" as UC12
+        usecase "Register quotation" as UC13
+    }
+
+    package "Inventory Management" {
+        usecase "Manage inventory" as UC14
+        usecase "View inventory" as UC15
+        usecase "Deduct stock" as UC16
+        usecase "Validate available stock" as UC17
+    }
+
+    package "Dashboard" {
+        usecase "View monthly dashboard" as UC18
+        usecase "View revenue" as UC19
+        usecase "View low-stock alerts" as UC20
+    }
+}
+
+' Administrator permissions
+Admin -- UC01
+Admin -- UC02
+Admin -- UC03
+Admin -- UC04
+Admin -- UC05
+Admin -- UC06
+Admin -- UC07
+Admin -- UC08
+Admin -- UC09
+Admin -- UC10
+Admin -- UC11
+Admin -- UC12
+Admin -- UC13
+Admin -- UC14
+Admin -- UC15
+Admin -- UC18
+Admin -- UC19
+Admin -- UC20
+
+' Technician permissions
+Tech -- UC01
+Tech -- UC04
+Tech -- UC07
+Tech -- UC09
+Tech -- UC10
+Tech -- UC11
+Tech -- UC12
+Tech -- UC13
+Tech -- UC15
+
+' Mandatory business rules
+UC12 ..> UC16 : <<include>>
+UC16 ..> UC17 : <<include>>
+
+note right of UC07
+    Administrators can view all orders.
+    Technicians can only view
+    their assigned orders.
+end note
+
+@enduml
