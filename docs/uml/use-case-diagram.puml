@@ -1,5 +1,4 @@
-
-@startuml
+@startuml use-case-diagram
 
 title TechService Manager - Use Case Diagram
 
